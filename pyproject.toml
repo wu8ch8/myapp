@@ -3,15 +3,16 @@ requires = ["uv_build>=0.10.9,<0.11.0"]
 build-backend = "uv_build"
 
 [project]
-name = "myapp"
+name = "second-brain"
 version = "0.0.1"
 requires-python = ">=3.13"
 dependencies = [
-    "loguru>=0.7",
+    "click>=8.1,<9",
+    "loguru",
 ]
 
 [project.scripts]
-myapp = "myapp.app:main"
+second_brain = "second_brain.cli:cli"
 
 [dependency-groups]
 dev = [
@@ -19,7 +20,7 @@ dev = [
     "pytest>=8.0",
     "pytest-cov>=6.0",
     "pytest-env>=1.1",
-    "mkdocs>=1.6",
+    "mkdocs>=1.6,<2.0",
     "mkdocs-material>=9.6",
     "mkdocstrings[python]>=0.27",
 ]
