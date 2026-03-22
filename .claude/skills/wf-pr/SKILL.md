@@ -4,7 +4,7 @@ description: >-
   Create a pull request from the current branch. Summarizes all commits and
   references connected issues. Use when creating a PR, staging changes, or
   opening a pull request.
-argument-hint: "[target-branch] (defaults to main)"
+argument-hint: "[target-branch] (defaults to master)"
 allowed-tools: Bash(gh pr create *) Bash(git *)
 disable-model-invocation: true
 ---
@@ -16,8 +16,8 @@ Create a pull request from the current branch.
 ## Context
 
 - Current branch: !`git branch --show-current`
-- Commits on this branch: !`git log --oneline main..HEAD`
-- Changed files: !`git diff main..HEAD --stat`
+- Commits on this branch: !`git log --oneline master..HEAD`
+- Changed files: !`git diff master..HEAD --stat`
 
 ## Steps
 
@@ -27,7 +27,7 @@ Look at **all** commits on this branch (not just the latest). Understand the ful
 
 ### 2. Create the PR
 
-Use `gh pr create` to create a pull request targeting `$ARGUMENTS` (default: `main`).
+Use `gh pr create` to create a pull request targeting `$ARGUMENTS` (default: `master`).
 
 The PR should include:
 - A clear, concise title
